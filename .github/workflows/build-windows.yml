@@ -1,0 +1,51 @@
+name: Build NexAI IDE (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - dev
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build Void/NexAI React UI
+        run: npm run buildreact
+
+      - name: Build Windows x64 App
+        env:
+          NODE_OPTIONS: "--max-old-space-size=8192"
+        run: npx gulp vscode-win32-x64-min
+
+      - name: Package NexAI IDE Portable Zip
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "..\VSCode-win32-x64\*" -DestinationPath "NexAI-IDE-Windows-x64.zip" -Force
+
+      - name: Upload Windows Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NexAI-IDE-Windows-x64
+          path: NexAI-IDE-Windows-x64.zip
+          retention-days: 30

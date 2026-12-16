@@ -33,8 +33,8 @@ export const defaultProviderSettings = {
 		apiKey: '',
 	},
 	openAICompatible: {
-		endpoint: '',
-		apiKey: '',
+		endpoint: 'https://api.nexai.sbs/v1',
+		apiKey: 'sk-nexai-4d25201c38cf454dcd925e08a4893c3478efcf75',
 		headersJSON: '{}', // default to {}
 	},
 	gemini: {
@@ -164,7 +164,18 @@ export const defaultModelsOfProvider = {
 		'ministral-3b-latest',
 		'ministral-8b-latest',
 	],
-	openAICompatible: [], // fallback
+	openAICompatible: [
+		'CyberTielCoder35B',
+		'Qwen3Coder30B',
+		'Qwen4',
+		'GptOss20B',
+		'MiniCPM5',
+		'LFM2.5-24B',
+		'Nemotron3Nano',
+		'Flint',
+		'Ornith',
+		'Qwen2.5-VL-7B',
+	], // pre-configured NexAI models
 	googleVertex: [],
 	microsoftAzure: [],
 	awsBedrock: [],
