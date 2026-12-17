@@ -10,7 +10,7 @@ on:
 jobs:
   build-windows:
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 180
 
     steps:
       - name: Checkout repository
@@ -41,7 +41,7 @@ jobs:
       - name: Build Windows x64 App
         env:
           NODE_OPTIONS: "--max-old-space-size=8192"
-        run: npx gulp vscode-win32-x64-min
+        run: npx gulp vscode-win32-x64
 
       - name: Package NexAI IDE Portable Zip
         shell: pwsh
